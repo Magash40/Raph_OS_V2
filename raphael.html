@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06060e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RAPH.OS">
+<title>RAPH.OS — Avocat d'Affaires × Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{--b0:#06060e;--b1:#0c0c18;--b2:#111122;--b3:#171730;--b4:#1e1e40;--bd:rgba(255,255,255,.05);--bd2:rgba(255,255,255,.1);--bd3:rgba(255,255,255,.18);--t:#efeffa;--t2:rgba(239,239,250,.5);--t3:rgba(239,239,250,.26);--a:#c4a24e;--a2:#e0c56a;--a3:rgba(196,162,78,.12);--gr:#1de0a0;--gr2:rgba(29,224,160,.12);--rd:#ff4565;--bl:#3da0ff;--pk:#f066b5;--or:#ff7c50;--cy:#20d0d0;--r:12px;--rl:16px;--rs:8px;--f:'Outfit',sans-serif;--fm:'JetBrains Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--b0);color:var(--t);font-family:var(--f);font-size:14px;line-height:1.6;min-height:100dvh;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 50% -5%,rgba(196,162,78,.05),transparent);pointer-events:none;z-index:0;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--b4);border-radius:2px;}
+.shell{max-width:720px;margin:0 auto;padding:0 12px 88px;position:relative;z-index:1;}
+.hdr{position:sticky;top:0;z-index:100;background:rgba(6,6,14,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--bd);padding:10px 12px;}
+.hdr-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+.logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--a),#8a6a1a);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.hdr-t{flex:1;font-size:13px;font-weight:700;letter-spacing:.4px;}
+.hdr-xp{font-family:var(--fm);font-size:11px;color:var(--a);font-weight:700;}
+.gbar{max-width:720px;margin:6px auto 0;height:2px;background:var(--b4);border-radius:1px;overflow:hidden;}
+.gbar-f{height:100%;background:linear-gradient(90deg,var(--a),var(--or));border-radius:1px;transition:width .5s;}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(6,6,14,.94);backdrop-filter:blur(24px);border-top:1px solid var(--bd);padding:5px 0 max(5px,env(safe-area-inset-bottom));display:flex;}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:none;color:var(--t3);font-family:var(--f);font-size:8.5px;letter-spacing:.3px;cursor:pointer;padding:4px 0;transition:color .15s;}
+.nb.on{color:var(--a2);}
+.nb i{font-size:18px;}
+.pg{display:none;padding-top:16px;animation:fu .2s ease;}
+.pg.on{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.sec{font-size:9.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--t3);margin-bottom:10px;}
+.mono{font-family:var(--fm);}
+.cd{background:var(--b1);border:1px solid var(--bd);border-radius:var(--rl);padding:14px;margin-bottom:9px;transition:border-color .15s;}
+.cd:hover{border-color:var(--bd2);}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:14px;}
+.sc{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);padding:12px;}
+.sc-l{font-size:10px;color:var(--t2);margin-bottom:4px;display:flex;align-items:center;gap:4px;}
+.sc-v{font-family:var(--fm);font-size:19px;font-weight:700;}
+.pb{background:var(--b4);border-radius:3px;overflow:hidden;}
+.pf{height:100%;border-radius:3px;transition:width .5s;}
+.dc{background:var(--b1);border:1px solid var(--bd);border-radius:var(--rl);padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:all .15s;}
+.dc:hover{border-color:var(--bd2);transform:translateY(-1px);}
+.di{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.lb{margin-bottom:8px;border-radius:var(--rl);overflow:hidden;}
+.lh{display:flex;align-items:center;gap:11px;padding:12px 14px;cursor:pointer;background:var(--b1);border:1px solid var(--bd);border-radius:var(--rl);transition:all .15s;user-select:none;}
+.lb.op .lh{border-radius:var(--rl) var(--rl) 0 0;border-bottom-color:transparent;}
+.ln{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:10px;font-weight:700;flex-shrink:0;}
+.lbd{display:none;background:var(--b2);border:1px solid var(--bd);border-top:none;border-radius:0 0 var(--rl) var(--rl);}
+.lb.op .lbd{display:block;}
+.qi{padding:12px 14px;border-top:1px solid var(--bd);}
+.qi:first-child{border-top:none;}
+.qc{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--bd2);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;font-size:10px;color:#fff;}
+.qt{font-size:13px;font-weight:500;flex:1;line-height:1.4;}
+.qx{font-family:var(--fm);font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;flex-shrink:0;}
+.qtp{margin-top:7px;font-size:11.5px;color:var(--t2);line-height:1.5;background:var(--b3);padding:7px 9px;border-radius:var(--rs);border-left:2px solid var(--a);}
+.qvl{margin-top:5px;font-size:11px;color:var(--gr);line-height:1.5;background:rgba(29,224,160,.06);padding:7px 9px;border-radius:var(--rs);border-left:2px solid var(--gr);}
+.dq{background:var(--b2);border:1px solid var(--bd);border-radius:var(--r);padding:11px 13px;margin-bottom:7px;cursor:pointer;transition:all .12s;user-select:none;display:flex;align-items:center;gap:11px;}
+.dq.dn{opacity:.45;background:var(--b3);}
+.dq .dqc{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--bd2);background:transparent;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;transition:all .15s;}
+.dq .dqi{font-size:15px;flex-shrink:0;}
+.dq .dql{font-size:12px;flex:1;line-height:1.4;}
+.dq.dn .dql{text-decoration:line-through;color:var(--t2);}
+.boss{background:linear-gradient(135deg,rgba(255,69,101,.08),rgba(196,162,78,.08));border:1px solid rgba(255,69,101,.2);border-radius:var(--rl);padding:14px;margin-bottom:9px;}
+.boss-h{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.boss-ico{width:36px;height:36px;border-radius:10px;background:rgba(255,69,101,.15);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--rd);flex-shrink:0;}
+.boss-t{font-size:14px;font-weight:700;color:var(--rd);}
+.boss-date{font-family:var(--fm);font-size:10px;color:var(--t2);}
+.boss-rw{font-family:var(--fm);font-size:10px;color:var(--a);background:var(--a3);padding:2px 7px;border-radius:4px;}
+.streak-fire{display:inline-flex;align-items:center;gap:4px;font-family:var(--fm);font-size:13px;font-weight:700;color:var(--or);background:rgba(255,124,80,.1);padding:3px 10px;border-radius:6px;}
+.streak-fire i{font-size:14px;}
+.badge{font-size:9px;font-family:var(--fm);font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.4px;}
+.rp{background:var(--b1);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:10px;}
+.rp-h{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px;}
+.rp-n{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
+.rp-t{font-size:15px;font-weight:700;}
+.rp-p{font-size:10px;font-family:var(--fm);color:var(--t2);margin-top:2px;}
+.rp-i{display:flex;gap:7px;font-size:11.5px;color:var(--t2);line-height:1.5;margin-bottom:5px;}
+.rp-i::before{content:'\2192';color:var(--a2);flex-shrink:0;}
+.plc{background:var(--b1);border:1px solid var(--bd);border-radius:var(--rl);padding:16px;margin-bottom:9px;}
+.pl-iw{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.je{background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin-bottom:8px;}
+.je-dt{font-family:var(--fm);font-size:10px;color:var(--a2);margin-bottom:6px;}
+.je-tx{font-size:13px;color:var(--t2);line-height:1.6;white-space:pre-wrap;}
+textarea.jta{width:100%;background:var(--b2);border:1px solid var(--bd2);border-radius:var(--r);padding:12px;color:var(--t);font-family:var(--f);font-size:13px;line-height:1.6;resize:vertical;min-height:120px;outline:none;transition:border-color .2s;}
+textarea.jta:focus{border-color:var(--a);}
+.jbtn{background:var(--a);color:#fff;border:none;border-radius:var(--rs);padding:8px 18px;font-family:var(--f);font-size:12px;font-weight:600;cursor:pointer;}
+.qh{background:var(--b1);border:1px solid var(--bd);border-radius:var(--rl);padding:22px;margin-bottom:12px;}
+.qm{font-size:48px;line-height:.5;color:var(--a);margin-bottom:14px;font-family:serif;}
+.qtx{font-size:16px;line-height:1.8;font-style:italic;font-weight:300;margin-bottom:14px;}
+.qa{font-family:var(--fm);font-size:11px;color:var(--t2);}
+.qtg{font-size:9px;background:var(--b3);color:var(--a2);padding:2px 8px;border-radius:4px;font-family:var(--fm);}
+.qli{padding:10px 12px;background:var(--b1);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:6px;cursor:pointer;transition:all .12s;}
+.qli.on{border-color:var(--a);background:var(--a3);}
+.dtb{padding:5px 11px;border-radius:var(--rs);border:1px solid var(--bd2);background:transparent;color:var(--t2);font-family:var(--f);font-size:11px;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s;white-space:nowrap;}
+.dtb.on{color:#fff;border-color:transparent;}
+.cc{background:var(--b2);border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin-bottom:7px;}
+.cc-name{font-size:13px;font-weight:700;margin-bottom:2px;}
+.cc-loc{font-size:10px;color:var(--t3);font-family:var(--fm);}
+.cc-ladder{display:flex;flex-direction:column;gap:4px;margin-top:8px;}
+.cc-step{display:flex;align-items:center;gap:8px;font-size:11px;}
+.cc-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.cc-role{flex:1;color:var(--t2);}
+.cc-sal{font-family:var(--fm);font-weight:600;font-size:11px;}
+.cc-arrow{color:var(--t3);font-size:10px;margin-left:14px;font-family:var(--fm);}
+.sector-hd{font-weight:700;font-size:13px;margin-bottom:10px;margin-top:18px;display:flex;align-items:center;gap:7px;padding-bottom:6px;border-bottom:1px solid var(--bd);}
+button{cursor:pointer;font-family:var(--f);}
+@media(max-width:400px){.sg{grid-template-columns:1fr 1fr;}.nb{font-size:8px;}.nb i{font-size:16px;}}
+</style>
+</head>
+<body>
+<div class="hdr"><div class="hdr-in"><div class="logo">R.</div><div class="hdr-t">RAPH.OS — Juriste M&A × Finance</div><div class="hdr-xp mono" id="hxp">0 XP</div></div><div style="max-width:720px;margin:0 auto;"><div class="gbar"><div class="gbar-f" id="gbf" style="width:0%"></div></div></div></div>
+<div class="shell"><div id="app"></div></div>
+<nav class="bnav" id="bnav"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const h=React.createElement,{useState,useEffect}=React;
+const DC={
+  droit:{a:'#c4a24e',bg:'rgba(196,162,78,.12)',bd:'rgba(196,162,78,.25)'},
+  affaires:{a:'#ff7c50',bg:'rgba(255,124,80,.12)',bd:'rgba(255,124,80,.25)'},
+  fin:{a:'#1de0a0',bg:'rgba(29,224,160,.12)',bd:'rgba(29,224,160,.25)'},
+  anglais:{a:'#3da0ff',bg:'rgba(61,160,255,.12)',bd:'rgba(61,160,255,.25)'},
+  eloqu:{a:'#f066b5',bg:'rgba(240,102,181,.12)',bd:'rgba(240,102,181,.25)'},
+  mape:{a:'#ff4565',bg:'rgba(255,69,101,.12)',bd:'rgba(255,69,101,.25)'},
+  mind:{a:'#6c5cff',bg:'rgba(108,92,255,.12)',bd:'rgba(108,92,255,.25)'},
+};
+const LN=['Initie','Apprenti','Artisan','Expert','Maitre'];
+const LXP=[0,55,130,225,340];
+const CHAR_LEVELS=[
+  {lv:1,xp:0,title:'Etudiant L2',cl:'#888'},{lv:2,xp:50,title:'Juriste en herbe',cl:'#888'},
+  {lv:3,xp:120,title:'Plaideur debutant',cl:'var(--a)'},{lv:4,xp:200,title:'Apprenti Avocat',cl:'var(--a)'},
+  {lv:5,xp:320,title:'Scholar Juridique',cl:'var(--a2)'},{lv:6,xp:460,title:'Candidat M1 serieux',cl:'var(--bl)'},
+  {lv:7,xp:620,title:'Futur Barreau',cl:'var(--bl)'},{lv:8,xp:800,title:'Juriste M&A junior',cl:'var(--cy)'},
+  {lv:9,xp:1000,title:'Pretendant CRFPA',cl:'var(--cy)'},{lv:10,xp:1250,title:'Gladiateur du droit',cl:'var(--a)'},
+  {lv:11,xp:1550,title:'Stratege juridique',cl:'var(--a)'},{lv:12,xp:1900,title:'Elite M&A',cl:'var(--or)'},
+  {lv:13,xp:2300,title:'Avocat d\'Affaires',cl:'var(--or)'},{lv:14,xp:2750,title:'Dealmaker',cl:'var(--rd)'},
+  {lv:15,xp:3200,title:'Maitre du Barreau',cl:'var(--rd)'},
+];
+function getCharLv(xp){let r=CHAR_LEVELS[0];for(const l of CHAR_LEVELS){if(xp>=l.xp)r=l;else break;}return r;}
+function nextCharLv(xp){for(const l of CHAR_LEVELS){if(xp<l.xp)return l;}return null;}
+
+const DISCS=[
+{id:'droit',name:'Droit Fondamental',icon:'ti-scale',desc:'Le socle. Obligations, civil, constitutionnel. Sans bases solides, tout s\'effondre.',
+ lv:[
+  {l:1,q:[
+    {id:'d1a',t:'Droit des obligations : contrats et responsabilite',xp:20,tp:'Les obligations sont la colonne vertebrale du droit prive. Tout contrat M&A en depend.',vl:'Explique la difference entre obligation de moyens et de resultat + 3 cas pratiques resolus.'},
+    {id:'d1b',t:'Droit constitutionnel et institutions',xp:18,tp:'Hierarchie des normes, separation des pouvoirs. Base indispensable pour tout juriste.',vl:'Schema de la hierarchie des normes de memoire + explication du controle de constitutionnalite.'},
+    {id:'d1c',t:'Methodologie : cas pratique, commentaire d\'arret, dissertation',xp:22,tp:'La methode juridique c\'est 50% de la note. Un raisonnement mediocre bien structure bat un bon raisonnement mal presente.',vl:'Redige 1 cas pratique + 1 commentaire d\'arret notes 12+ par un prof ou correcteur.'},
+  ]},{l:2,q:[
+    {id:'d2a',t:'Droit des biens et droit des suretes',xp:24,tp:'Hypotheque, nantissement, cautionnement. Fondamental en financement M&A et PE.',vl:'Fiche de synthese : 5 types de suretes avec regime juridique + 2 cas pratiques.'},
+    {id:'d2b',t:'Droit de la responsabilite civile approfondi',xp:24,tp:'Responsabilite contractuelle vs delictuelle. Faute, prejudice, lien de causalite.',vl:'3 commentaires d\'arrets de la Cour de cassation sur la responsabilite. Notes 12+.'},
+    {id:'d2c',t:'Droit penal general et procedure penale',xp:22,tp:'L\'avocat d\'affaires doit connaitre le penal : abus de biens sociaux, corruption, blanchiment.',vl:'Fiche des infractions penales en droit des affaires (5 minimum) avec elements constitutifs.'},
+  ]},{l:3,q:[
+    {id:'d3a',t:'Droit administratif : recours, contrats publics',xp:28,tp:'PPP, concessions, marches publics. Les grands cabinets ont des practices droit public.',vl:'Cas pratique sur un recours pour exces de pouvoir + fiche contentieux administratif.'},
+    {id:'d3b',t:'Droit international prive et conflits de lois',xp:28,tp:'Operations M&A cross-border = conflits de lois permanents. Indispensable en cabinet international.',vl:'Resous un conflit de lois sur une vente internationale avec methode de qualification.'},
+    {id:'d3c',t:'Droit de l\'Union europeenne approfondi',xp:26,tp:'Reglements, directives, primaute. Le droit UE gouverne le droit des affaires europeen.',vl:'Fiche sur la primaute du droit UE + 2 arrets CJUE majeurs commentes.'},
+  ]},{l:4,q:[
+    {id:'d4a',t:'Droit des contrats speciaux (vente, bail, mandat, pret)',xp:32,tp:'Chaque type de contrat a son regime. En M&A, le SPA (Share Purchase Agreement) est un contrat de vente.',vl:'Analyse juridique d\'un contrat reel (bail commercial ou contrat de vente) avec identification des clauses cles.'},
+    {id:'d4b',t:'Procedure civile approfondie',xp:30,tp:'L\'avocat plaide. Sans procedure maitrisee, tu ne sais pas comment porter une affaire devant le juge.',vl:'Schema complet de la procedure civile (TJ, CA, Cass) de memoire + delais + voies de recours.'},
+    {id:'d4c',t:'Droit du travail (individuel et collectif)',xp:30,tp:'Licenciement, rupture conventionnelle, PSE. Beaucoup de M&A impliquent du social.',vl:'Cas pratique de licenciement pour motif economique dans le cadre d\'une restructuration.'},
+  ]},{l:5,q:[
+    {id:'d5a',t:'Philosophie du droit et grands systemes juridiques',xp:35,tp:'Common law vs civil law. Comprendre le systeme anglo-saxon est vital pour le M&A international.',vl:'Comparaison ecrite (2 pages) : 5 differences fondamentales civil law vs common law avec exemples concrets.'},
+    {id:'d5b',t:'Droit compare : contrats en droit anglais',xp:35,tp:'Les SPA en M&A sont souvent en droit anglais. Consideration, warranties, indemnities.',vl:'Fiche des concepts cles du droit anglais des contrats (consideration, estoppel, misrepresentation).'},
+    {id:'d5c',t:'Participer a un concours de plaidoirie ou moot court',xp:40,tp:'L\'experience qui distingue les CV. Willem C. Vis, concours Lysias, ou moot local.',vl:'Preuve de participation (attestation, photo, ou lien). Meme en equipe support.'},
+  ]},
+ ]},
+{id:'affaires',name:'Droit des Affaires',icon:'ti-building-skyscraper',desc:'Ta specialisation. Societes, fusions, gouvernance. Le coeur du M&A.',
+ lv:[
+  {l:1,q:[
+    {id:'a1a',t:'Droit des societes : SA, SAS, SARL, SCI',xp:20,tp:'Chaque forme a son regime. La SAS domine en M&A. Connais les differences par coeur.',vl:'Tableau comparatif des 4 formes de societes (capital, organes, responsabilite, cession) de memoire.'},
+    {id:'a1b',t:'Vie des societes : AGO, AGE, pouvoirs du dirigeant',xp:18,tp:'Qui decide quoi dans une societe. Majorites, quorum, pouvoirs du president.',vl:'Schema de gouvernance d\'une SAS avec chaine de decision : dirigeant > associes > AG.'},
+    {id:'a1c',t:'Acte de commerce et statut du commercant',xp:16,tp:'Distinction acte civil / acte de commerce. Base L2 indispensable.',vl:'5 actes de commerce par nature identifies + regime juridique applicable.'},
+  ]},{l:2,q:[
+    {id:'a2a',t:'Cession de parts et actions : mecanismes juridiques',xp:26,tp:'Le coeur technique du M&A. Clause d\'agrement, droit de preemption, garantie d\'actif et passif.',vl:'Redige une clause de garantie d\'actif et passif simplifiee + explique son mecanisme.'},
+    {id:'a2b',t:'Droit des procedures collectives (sauvegarde, RJ, LJ)',xp:24,tp:'Quand une cible de M&A est en difficulte. Le plan de cession est un outil M&A.',vl:'Schema chronologique d\'une procedure de redressement judiciaire avec delais et organes.'},
+    {id:'a2c',t:'Droit de la concurrence (abus, ententes, concentrations)',xp:24,tp:'Toute fusion au-dessus d\'un seuil necessite un controle. Autorite de la concurrence, Commission UE.',vl:'Fiche des seuils de notification en droit francais et UE + 2 decisions commentees.'},
+  ]},{l:3,q:[
+    {id:'a3a',t:'Operations de restructuration : fusion, scission, apport partiel',xp:30,tp:'Les outils juridiques du M&A. TUP, regime des scissions, effets sur les contrats.',vl:'Cas pratique de fusion-absorption avec traite de fusion simplifie redige.'},
+    {id:'a3b',t:'Pacte d\'actionnaires et gouvernance',xp:28,tp:'Tag along, drag along, bad leaver, good leaver. Les clauses que tu rediges en cabinet M&A.',vl:'Redige un pacte d\'actionnaires simplifie avec 5 clauses essentielles (preemption, sortie, non-concurrence).'},
+    {id:'a3c',t:'Droit bancaire et financier fondamentaux',xp:26,tp:'Financements, garanties bancaires, reglementation AMF. Le lien droit-finance.',vl:'Fiche des types de financement (senior, mezzanine, equity) + schema de structure LBO basique.'},
+  ]},{l:4,q:[
+    {id:'a4a',t:'Due diligence juridique : methodologie complete',xp:34,tp:'En cabinet M&A, tu fais des DD juridiques. Verifier les contrats, le social, la propriete intellectuelle.',vl:'Checklist de due diligence juridique complete (20+ items) organisee par categorie.'},
+    {id:'a4b',t:'SPA (Share Purchase Agreement) : analyse clause par clause',xp:34,tp:'Le contrat roi du M&A. Representations, warranties, indemnities, MAC clause, conditions precedent.',vl:'Analyse ecrite des 5 clauses cles d\'un SPA reel (anonymise) ou modele.'},
+    {id:'a4c',t:'Droit fiscal des affaires : IS, TVA, plus-values de cession',xp:30,tp:'Le fiscal structure le deal. Regime mere-fille, integration fiscale, sursis d\'imposition.',vl:'Schema du regime mere-fille + calcul d\'une plus-value de cession d\'actions avec regime applicable.'},
+  ]},{l:5,q:[
+    {id:'a5a',t:'Rediger un memo juridique M&A complet',xp:40,tp:'Le livrable quotidien de l\'avocat d\'affaires. Structure, analyse, recommandation.',vl:'Memo de 5+ pages sur une problematique M&A reelle (restructuration, cession, pacte). Format cabinet.'},
+    {id:'a5b',t:'Droit boursier et reglementation AMF',xp:35,tp:'OPA, OPE, declarations de franchissement de seuil. Pour les deals sur societes cotees.',vl:'Fiche du processus d\'OPA en France avec seuils, delais, et role AMF.'},
+    {id:'a5c',t:'Stage en cabinet d\'affaires (minimum 2 mois)',xp:45,tp:'L\'experience qui change tout. Linklaters, Bredin Prat, Darrois, Gide, De Pardieu.',vl:'Attestation de stage en cabinet d\'affaires. Quel departement, quels dossiers, quel apprentissage.'},
+  ]},
+ ]},
+{id:'fin',name:'Finance pour Juristes',icon:'ti-chart-bar',desc:'Comprendre les chiffres derriere les deals. Le juriste M&A qui parle finance est imbattable.',
+ lv:[
+  {l:1,q:[
+    {id:'f1a',t:'Comptabilite de base : bilan, P&L, tresorerie',xp:18,tp:'Lire un bilan = comprendre la sante d\'une cible de M&A. Khan Academy Finance.',vl:'Identifie actif/passif/capitaux propres + produits/charges sur un bilan reel.'},
+    {id:'f1b',t:'Vocabulaire finance : EBITDA, EV, multiple, leverage, DCF',xp:18,tp:'En M&A tu entends ces termes 50 fois par jour. Parle le langage.',vl:'Definis 15 termes finance de memoire. 12/15+ = valide.'},
+    {id:'f1c',t:'Mathematiques financieres : interets composes, actualisation, VAN',xp:16,tp:'La VAN est la base de toute decision d\'investissement et de valorisation.',vl:'Calcule la VAN d\'un investissement fictif sur Excel. Resultat correct + interpretation.'},
+  ]},{l:2,q:[
+    {id:'f2a',t:'Valorisation d\'entreprise : multiples et DCF simplifie',xp:26,tp:'EV/EBITDA, P/E. Le juriste M&A doit comprendre comment la cible est valorisee.',vl:'Calcule la valorisation d\'une entreprise par multiples (EV/EBITDA) avec des donnees reelles.'},
+    {id:'f2b',t:'Structure de financement LBO',xp:24,tp:'Senior, mezzanine, equity. Le LBO est l\'outil du PE. Tu rediges les docs juridiques.',vl:'Schema de structure LBO avec flux financiers + identification des documents juridiques a chaque etage.'},
+    {id:'f2c',t:'Lecture de rapports annuels et analyse financiere',xp:22,tp:'Lis le rapport annuel de LVMH ou Porsche. Extrais les donnees cles.',vl:'Fiche d\'analyse financiere d\'1 entreprise cotee avec 5 ratios calcules et interpretes.'},
+  ]},{l:3,q:[
+    {id:'f3a',t:'Modelisation financiere basique sur Excel',xp:28,tp:'P&L projete + DCF simplifie. C\'est ce que les analystes font ; toi tu dois le comprendre.',vl:'Fichier Excel avec projections 3 ans + valorisation DCF. Formules visibles et logiques.'},
+    {id:'f3b',t:'Private Equity : fonctionnement des fonds, TRI, multiple',xp:28,tp:'Ardian, PAI, KKR. Comprends le cycle de vie d\'un fonds PE et comment il cree de la valeur.',vl:'Fiche explicative du cycle PE (fundraising > investissement > value creation > exit) avec metriques cles.'},
+    {id:'f3c',t:'Marches financiers : actions, obligations, derives',xp:24,tp:'Comprends un call, un put. Les instruments que tes clients utilisent.',vl:'Explique le payoff d\'un call et d\'un put avec schema + 1 exemple chiffre.'},
+  ]},{l:4,q:[
+    {id:'f4a',t:'Analyse complete d\'une transaction M&A publique',xp:34,tp:'Teleperformance/Majorel, Alstom/Bombardier, ou un deal recent. Lis le communique, les docs AMF.',vl:'Analyse ecrite d\'un deal : parties, valorisation, structure, financement, problematiques juridiques. 3+ pages.'},
+    {id:'f4b',t:'Structuration fiscale et juridique d\'une acquisition',xp:32,tp:'Asset deal vs share deal. Holding de reprise. Apport-cession. Integration fiscale.',vl:'Schema de structuration d\'une acquisition avec holding + identification des avantages fiscaux.'},
+    {id:'f4c',t:'Modele LBO complet sur Excel',xp:34,tp:'Calcule le TRI et le multiple pour un fonds PE. Comprends la creation de valeur.',vl:'LBO modele sur Excel : hypotheses, flux, remboursement dette, exit, TRI calcule. Fichier envoyable.'},
+  ]},{l:5,q:[
+    {id:'f5a',t:'Business case M&A : redige la note juridique du deal',xp:42,tp:'Simule une acquisition. Redige le memo juridique + comprends le modele financier.',vl:'Dossier complet : memo juridique (5 pages) + comprehension du modele financier. Presentable en entretien.'},
+    {id:'f5b',t:'Preparation CRFPA ou LLM : dossier complet',xp:40,tp:'CRFPA si barreau FR. LLM si international (LSE, Columbia, NYU). Prepare le dossier.',vl:'Dossier de candidature pret : CV, lettre, plan de preparation, ecoles ciblees avec deadlines.'},
+    {id:'f5c',t:'Networking : 10+ contacts en cabinet d\'affaires',xp:38,tp:'LinkedIn + events juridiques. Associes et collaborateurs chez Bredin, Gide, Linklaters.',vl:'Liste de 10+ contacts avec historique des echanges. Au moins 3 conversations substantielles.'},
+  ]},
+ ]},
+{id:'anglais',name:'Anglais Juridique',icon:'ti-world',desc:'Le M&A international est en anglais. Les SPA, les negociations, les conferences calls.',
+ lv:[
+  {l:1,q:[
+    {id:'e1a',t:'Anglais B1+ : grammaire solide + 500 mots actifs',xp:18,tp:'Series en VO sous-titres EN. 15 min/jour minimum. Regularite > intensite.',vl:'Test Cambridge B1 en ligne : score 70%+. OU paragraphe de 100 mots sans faute majeure.'},
+    {id:'e1b',t:'Legal English : vocabulaire juridique de base',xp:18,tp:'Warranty, indemnity, covenant, breach, damages, injunction, tort, equity.',vl:'Deck Anki de 80+ termes juridiques anglais. Taux Anki > 85% sur la derniere semaine.'},
+    {id:'e1c',t:'Lire des decisions en anglais (Supreme Court UK/US)',xp:16,tp:'Carlill v Carbolic Smoke Ball. Donoghue v Stevenson. Les classiques du common law.',vl:'Fiche de 2 arrets anglo-saxons majeurs avec faits, question de droit, decision, ratio decidendi.'},
+  ]},{l:2,q:[
+    {id:'e2a',t:'TOEIC 750+ ou IELTS 6.5+ (test officiel)',xp:28,tp:'Score certifie pour les dossiers M1 et LLM. Planifie le test maintenant.',vl:'Score officiel TOEIC 750+ ou IELTS 6.5+. Screenshot ou certificat.'},
+    {id:'e2b',t:'Lire des articles juridiques en anglais (Financial Times Law)',xp:22,tp:'FT, The Lawyer, Law.com. 1 article/semaine sur le M&A international.',vl:'Carnet de 4 articles lus avec titre, source, 3 points cles par article.'},
+    {id:'e2c',t:'CV et cover letter en anglais format UK',xp:22,tp:'"Drafted shareholders agreements and assisted in due diligence processes."',vl:'CV EN format UK (1 page) + cover letter. Relu par un anglophone.'},
+  ]},{l:3,q:[
+    {id:'e3a',t:'Negociation simulee en anglais (moot court)',xp:30,tp:'Simule une negociation de SPA en anglais. Les termes doivent etre precis.',vl:'Video ou attestation d\'une simulation de negociation juridique en anglais. 10+ min.'},
+    {id:'e3b',t:'Rediger un memo juridique en anglais',xp:30,tp:'Structure : issue, rule, application, conclusion (IRAC). Standard des cabinets anglo-saxons.',vl:'Memo juridique en anglais (2+ pages) suivant la methode IRAC. Relu et corrige.'},
+    {id:'e3c',t:'Comprendre un SPA en anglais : terminologie complete',xp:28,tp:'Representations, warranties, covenants, conditions precedent, MAC clause, escrow.',vl:'Glossaire personnel de 30+ termes de SPA en anglais avec definition et contexte d\'utilisation.'},
+  ]},{l:4,q:[
+    {id:'e4a',t:'TOEIC 850+ ou IELTS 7.0+ certifie',xp:36,tp:'Indispensable pour les LLM (LSE exige IELTS 7.0). Top 15% francophones.',vl:'Certificat officiel TOEIC 850+ ou IELTS 7.0+.'},
+    {id:'e4b',t:'Lire un jugement complet en anglais et le resumer',xp:32,tp:'UK Supreme Court ou US Federal Court. Comprendre le raisonnement et le ratio.',vl:'Resume structure (2 pages) d\'une decision en anglais avec analyse du ratio decidendi.'},
+    {id:'e4c',t:'Presentation juridique orale en anglais (15 min)',xp:34,tp:'Presente une problematique M&A ou un arret en anglais. Fluide et technique.',vl:'Video de presentation juridique en anglais, 12+ min. Vocabulaire technique correct.'},
+  ]},{l:5,q:[
+    {id:'e5a',t:'Dossier LLM complet (si option choisie)',xp:42,tp:'LSE, Oxford, Columbia, NYU. CV, personal statement, lettres de recommandation, IELTS.',vl:'Dossier LLM complet pret a envoyer. OU decision motivee et documentee de ne pas faire le LLM.'},
+    {id:'e5b',t:'Rediger un article juridique en anglais',xp:40,tp:'Publie sur LinkedIn ou un blog juridique. Sujet M&A/PE. Visible publiquement.',vl:'Article publie en ligne (LinkedIn, Medium, blog fac). URL + 5+ interactions.'},
+    {id:'e5c',t:'Networking international : 20+ contacts juridiques anglo-saxons',xp:38,tp:'Avocats chez Linklaters, Freshfields, Skadden, Sullivan & Cromwell.',vl:'20+ connexions LinkedIn avec avocats internationaux. 3+ echanges substantiels.'},
+  ]},
+ ]},
+{id:'eloqu',name:'Eloquence & Plaidoirie',icon:'ti-microphone',desc:'L\'avocat qui ne sait pas parler n\'est pas avocat. Ton arme de persuasion massive.',
+ lv:[
+  {l:1,q:[
+    {id:'el1a',t:'Presenter un expose oral structure devant la classe',xp:18,tp:'Introduction, plan, arguments, conclusion. Chronometre. Pas de lecture de notes.',vl:'1 expose oral fait devant 3+ personnes. Date et sujet notes.'},
+    {id:'el1b',t:'Argumenter a l\'ecrit : structure these-antithese',xp:18,tp:'La dissertation juridique est un exercice d\'argumentation. Structure impeccable.',vl:'1 dissertation juridique notee 12+ par un correcteur.'},
+    {id:'el1c',t:'Ecouter et analyser 3 plaidoiries celebres',xp:16,tp:'Robert Badinter abolition 1981. Dupond-Moretti. Vergos. Analyse la structure et le style.',vl:'Fiche d\'analyse de 3 plaidoiries : orateur, contexte, arguments cles, techniques rhetoriques utilisees.'},
+  ]},{l:2,q:[
+    {id:'el2a',t:'Participer a un concours d\'eloquence ou debat',xp:26,tp:'Concours Lysias, concours de plaidoirie des droits de l\'homme, ou debat universitaire.',vl:'Preuve de participation. Meme eliminatoire, l\'experience compte.'},
+    {id:'el2b',t:'Maitriser les techniques de persuasion (ethos, pathos, logos)',xp:22,tp:'"Traite de l\'argumentation" de Perelman. Ou "Thank You for Arguing" (Heinrichs).',vl:'Fiche des 3 modes de persuasion avec 2 exemples concrets de chaque en contexte juridique.'},
+    {id:'el2c',t:'Improvisation : argumenter un sujet tire au sort en 2 min',xp:24,tp:'Tire un sujet aleatoire et argumente pour OU contre en 2 min. Muscle rhetorique pur.',vl:'Fait 5 fois avec des sujets tires au sort. Film au moins 1. Fluide et structure.'},
+  ]},{l:3,q:[
+    {id:'el3a',t:'Plaider un cas pratique devant un jury simule',xp:30,tp:'Prepare un dossier, plaide devant des amis/profs. C\'est le CRFPA en miniature.',vl:'1 plaidoirie simulee devant 2+ personnes. Feedback recu et note.'},
+    {id:'el3b',t:'Maitriser le Grand Oral : methodologie complete',xp:28,tp:'Le Grand Oral du CRFPA dure 1h : 15 min expose, 45 min questions. Prepare la methode.',vl:'3 simulations de Grand Oral (sujet tire, 15 min prep, 15 min expose). Chronometrees.'},
+    {id:'el3c',t:'Pitcher en 2 min : ta vision, ton parcours, pourquoi M&A',xp:26,tp:'En entretien cabinet, on te demande "pourquoi le M&A ?". Ta reponse doit etre parfaite.',vl:'Video de pitch 2 min. Structure, convaincant, specifique. Pas de generalites.'},
+  ]},{l:4,q:[
+    {id:'el4a',t:'Negociation avancee : simulation de negociation de SPA',xp:34,tp:'Simule une negociation de clause de garantie. Tu representes le vendeur ou l\'acheteur.',vl:'1 negociation simulee avec quelqu\'un. Chaque partie a ses arguments. Resultat documente.'},
+    {id:'el4b',t:'Ecriture persuasive : rediger des conclusions',xp:32,tp:'Les conclusions d\'avocat sont un exercice d\'ecriture persuasive pure. Structure, arguments, jurisprudence.',vl:'Conclusions fictives redigees (3+ pages) avec visa des textes et jurisprudence citee.'},
+    {id:'el4c',t:'Gerer le stress : parler sous pression',xp:30,tp:'Fais-toi interrompre, challenge, contredit. L\'avocat doit rester calme et precis sous feu.',vl:'1 simulation ou tu es challenge agressivement. Tu restes structure et calme.'},
+  ]},{l:5,q:[
+    {id:'el5a',t:'Gagner ou se distinguer dans un concours de plaidoirie',xp:45,tp:'Lysias, Willem C. Vis, ou equivalent. La distinction sur le CV.',vl:'Resultat dans un concours (demi-finale minimum) ou distinction speciale.'},
+    {id:'el5b',t:'Former d\'autres etudiants a l\'art oratoire',xp:38,tp:'Coacher = consolider. Monte un atelier eloquence dans ta fac.',vl:'Attestation d\'au moins 1 session de formation donnee a des etudiants.'},
+    {id:'el5c',t:'Publier un article ou intervention publique visible',xp:40,tp:'Conference, article LinkedIn juridique, intervention dans un podcast droit.',vl:'URL de la publication ou preuve de l\'intervention. Visible publiquement.'},
+  ]},
+ ]},
+{id:'mape',name:'Culture M&A / PE',icon:'ti-arrows-exchange',desc:'Comprendre les deals, les acteurs, les structures. La culture sectorielle du juriste M&A.',
+ lv:[
+  {l:1,q:[
+    {id:'mp1a',t:'Comprendre ce qu\'est le M&A : types d\'operations',xp:18,tp:'Acquisition, fusion, LBO, carve-out, spin-off, joint-venture. Chaque type a sa logique.',vl:'Fiche avec 6 types d\'operations M&A : definition, exemple reel, documents juridiques associes.'},
+    {id:'mp1b',t:'Connaitre les grands cabinets d\'affaires (FR + magic circle)',xp:16,tp:'Bredin Prat, Darrois, Gide, De Pardieu, August Debouzy. Linklaters, Freshfields, Clifford Chance.',vl:'Fiche des 10 cabinets cibles avec specialites, taille, deals recents. Tu sais les nommer sans hesiter.'},
+    {id:'mp1c',t:'Lire la presse M&A : L\'AGEFI, Mergermarket, Capital Finance',xp:16,tp:'1 article M&A par semaine. Comprends qui achete qui, a quel prix, avec quel financement.',vl:'Carnet de 4 articles M&A lus avec synthese : parties, valorisation, enjeux juridiques identifies.'},
+  ]},{l:2,q:[
+    {id:'mp2a',t:'Anatomie d\'un deal M&A : chronologie et acteurs',xp:24,tp:'NDA > LOI > DD > SPA > Closing. Qui fait quoi : banquiers, avocats, auditeurs.',vl:'Schema chronologique d\'un deal M&A avec les documents et acteurs a chaque etape.'},
+    {id:'mp2b',t:'Comprendre le role de l\'avocat a chaque etape',xp:22,tp:'Due diligence juridique, redaction du SPA, negociation, conditions precedent, closing.',vl:'Description du role de l\'avocat M&A a chaque phase du deal. 1 page.'},
+    {id:'mp2c',t:'Analyser 3 deals M&A recents en detail',xp:24,tp:'Lis les communiques de presse, les docs AMF, les articles L\'AGEFI.',vl:'3 fiches de deals : parties, valorisation, structure, enjeux juridiques. 1 page par deal.'},
+  ]},{l:3,q:[
+    {id:'mp3a',t:'Droit du PE : structuration des fonds, carried interest',xp:28,tp:'FPCI, SLP, carried interest, management package. Le cadre juridique du PE.',vl:'Schema de structuration d\'un fonds PE (GP, LP, SPV, cible) avec flux et docs juridiques.'},
+    {id:'mp3b',t:'Venture Capital : term sheets et pactes fondateurs',xp:26,tp:'Seed, Serie A, dilution, liquidation preference, anti-dilution. Le droit des startups.',vl:'Analyse d\'une term sheet simplifiee : identifie et explique 5 clauses cles.'},
+    {id:'mp3c',t:'Restructuring et distressed M&A',xp:28,tp:'Quand la cible est en difficulte. Plan de cession, prepack, mandat ad hoc.',vl:'Schema d\'un plan de cession dans le cadre d\'un RJ avec role de l\'avocat.'},
+  ]},{l:4,q:[
+    {id:'mp4a',t:'Assister a une conference M&A ou PE',xp:32,tp:'AFIC, Paris Private Equity Forum, conferences cabinets. Networking + culture.',vl:'Preuve de participation (badge, photo, email de confirmation).'},
+    {id:'mp4b',t:'Simuler un deal complet de A a Z',xp:36,tp:'Avec un ami (Deva ?). Un fait la partie finance, l\'autre la partie juridique.',vl:'Dossier de deal simule : LOI, DD checklist, SPA simplifie, note de closing. Fait ensemble.'},
+    {id:'mp4c',t:'Connaitre 20 deals marquants de l\'histoire du M&A',xp:30,tp:'Vodafone/Mannesmann, AB InBev/SABMiller, Sanofi/Aventis. Les classiques.',vl:'Liste de 20 deals avec date, parties, montant, et 1 phrase sur l\'enjeu de chacun.'},
+  ]},{l:5,q:[
+    {id:'mp5a',t:'Publier une analyse juridique d\'un deal M&A recent',xp:42,tp:'Article LinkedIn ou Revue juridique etudiante. Analyse des enjeux juridiques d\'un deal public.',vl:'Article publie en ligne (2+ pages). URL. Deal reel analyse sous angle juridique.'},
+    {id:'mp5b',t:'Stage ou immersion en cabinet M&A ou PE',xp:48,tp:'2 mois minimum. C\'est la ou tout se concretise. Bredin, Gide, Darrois, De Pardieu.',vl:'Attestation de stage. Departement M&A/PE confirme.'},
+    {id:'mp5c',t:'Constituer un "deal book" personnel de 30+ operations',xp:38,tp:'Chaque deal analyse : parties, structure, enjeux, lecons. C\'est ton portfolio M&A.',vl:'Document Notion ou PDF avec 30+ fiches de deals. Organise par type et annee.'},
+  ]},
+ ]},
+{id:'mind',name:'Mindset & Strategie',icon:'ti-brain',desc:'La discipline et la vision a long terme. L\'avocat d\'affaires travaille 70h/semaine — prepare le moteur.',
+ lv:[
+  {l:1,q:[
+    {id:'mn1a',t:'Routine matinale tenue 21 jours consecutifs',xp:18,tp:'Reveil fixe, eau, 3 priorites, 0 telephone 1ere heure.',vl:'Tracker montrant 21 jours consecutifs. Aucun trou.'},
+    {id:'mn1b',t:'Systeme de planification hebdomadaire',xp:18,tp:'Dimanche soir : planifie. Dimanche suivant : bilan. Les creneaux d\'etude sont sacres.',vl:'4 semaines consecutives planifiees avec bilan. Captures ou photos.'},
+    {id:'mn1c',t:'Lire 1 livre sur la performance et rediger la fiche',xp:14,tp:'Atomic Habits, Deep Work, Mindset, ou The Obstacle Is the Way.',vl:'Fiche de lecture : 3 concepts cles + 1 application concrete mise en place.'},
+  ]},{l:2,q:[
+    {id:'mn2a',t:'Deep Work 90 min 3x/semaine (mode avion)',xp:24,tp:'90 min deep = 3-4h fragmente. Chaque notification = 23 min perdues.',vl:'Tracker : 3 sessions/semaine pendant 3 semaines consecutives.'},
+    {id:'mn2b',t:'Journaling quotidien : bilan + 3 priorites demain',xp:20,tp:'5 min le soir. Appris ? Ameliorer ? 1 victoire. 3 priorites.',vl:'14 jours consecutifs de journaling avec les 4 questions repondues.'},
+    {id:'mn2c',t:'Methode Feynman : enseigner pour consolider',xp:22,tp:'Explique un concept juridique a un non-juriste. Si tu bloques, tu ne le sais pas.',vl:'Explique 1 concept a quelqu\'un qui confirme avoir compris. Ou video.'},
+  ]},{l:3,q:[
+    {id:'mn3a',t:'Reseau pro actif : 3+ contacts avocats ou alumni',xp:30,tp:'Ne demande pas un stage — demande un conseil. Les avocats adorent parler de leur metier.',vl:'Liste de 3+ contacts avec resume des echanges. Vrais echanges substantiels.'},
+    {id:'mn3b',t:'Vision 5 ans documentee et chiffree',xp:28,tp:'"2031 : collaborateur M&A chez Bredin Prat, reseau 200+, LLM LSE fait." Precision = clarte.',vl:'Document : objectif 5 ans chiffre avec etapes intermediaires datees.'},
+    {id:'mn3c',t:'Gerer un projet de A a Z avec deadline respectee',xp:26,tp:'Memoire, article, organisation d\'un evenement. Scope, deadline, livrable.',vl:'1 projet avec livrable concret, deadline respectee, documente.'},
+  ]},{l:4,q:[
+    {id:'mn4a',t:'Coacher un etudiant L1 dans une matiere de droit',xp:34,tp:'Enseigner = consolider x10. Tu te souviendras du concept pour le CRFPA.',vl:'Temoignage du camarade coache confirmant l\'utilite.'},
+    {id:'mn4b',t:'Decision difficile prise et assumee',xp:32,tp:'Choisir le stage challengeant. S\'engager dans le moot court malgre la charge.',vl:'Journal entry detaillant la decision, les options, et pourquoi le choix difficile.'},
+    {id:'mn4c',t:'Lire 1 biographie d\'un grand avocat ou juriste',xp:28,tp:'Robert Badinter, Ruth Bader Ginsburg, Philippe Malaurie. Comprends leur parcours.',vl:'Fiche de lecture : parcours, 3 lecons retenues, ce que tu en appliques.'},
+  ]},{l:5,q:[
+    {id:'mn5a',t:'Pitcher ta vision en 2 min devant un associe de cabinet',xp:44,tp:'"Je veux etre avocat M&A. J\'ai etudie X, stage Y, moot court Z. Votre pratique m\'interesse car..."',vl:'Video de pitch 2 min. Structure, fluide, convaincant. Ou pitch fait en vrai.'},
+    {id:'mn5b',t:'Bilan annuel structure avec donnees et plan',xp:42,tp:'Objectifs atteints/rates, competences, reseau, plan annee suivante.',vl:'Document bilan 2+ pages avec donnees et plan d\'action.'},
+    {id:'mn5c',t:'Publier du contenu juridique visible publiquement',xp:40,tp:'Article LinkedIn sur un sujet M&A/PE. Devenir visible dans ta niche.',vl:'1 publication publique avec contenu juridique original. URL + interactions.'},
+  ]},
+ ]},
+];
+
+const BOSSES=[
+  {id:'boss_l2',t:'Examens L2 Droit',date:'Juin 2027',rw:150,desc:'Valider la L2 avec mention. La base pour viser un bon M1.'},
+  {id:'boss_toeic',t:'TOEIC 785+ ou IELTS 6.5+',date:'Avant Sept 2027',rw:100,desc:'Score certifie pour dossier M1 + futur LLM.'},
+  {id:'boss_l3',t:'Examens L3 Droit',date:'Juin 2028',rw:200,desc:'L3 avec mention. La selection M1 se joue ici.'},
+  {id:'boss_m1',t:'BOSS : Admission M1 Droit des Affaires',date:'Sept 2028',rw:300,desc:'Paris 1, Paris 2, Paris-Saclay, Assas. Dossier + entretien.'},
+  {id:'boss_stage',t:'1er stage en cabinet d\'affaires',date:'Ete 2028',rw:150,desc:'Bredin Prat, Gide, Darrois, Linklaters. L\'experience qui change tout.'},
+];
+
+const DQ_POOL=[
+  {t:'Resous 1 cas pratique de droit des obligations (30 min)',icon:'ti-scale',xp:5,cat:'droit'},
+  {t:'Lis 1 arret de la Cour de cassation et redige la fiche',icon:'ti-scale',xp:4,cat:'droit'},
+  {t:'Apprends 15 termes de Legal English (Anki)',icon:'ti-world',xp:3,cat:'anglais'},
+  {t:'Lis 1 article M&A sur L\'AGEFI ou Capital Finance',icon:'ti-arrows-exchange',xp:3,cat:'mape'},
+  {t:'30 min de serie en VO sous-titres anglais',icon:'ti-world',xp:3,cat:'anglais'},
+  {t:'Revise 1 chapitre de droit des societes',icon:'ti-building-skyscraper',xp:4,cat:'affaires'},
+  {t:'Redige 1 paragraphe de dissertation juridique chrono',icon:'ti-pencil',xp:4,cat:'eloqu'},
+  {t:'Fais 45 min de Deep Work sans interruption',icon:'ti-brain',xp:5,cat:'mind'},
+  {t:'Journaling : bilan + 3 priorites demain (5 min)',icon:'ti-pencil',xp:3,cat:'mind'},
+  {t:'Lis 10 pages d\'un livre de ta liste de lecture',icon:'ti-book',xp:3,cat:'mind'},
+  {t:'Explique 1 concept juridique a un non-juriste (Feynman)',icon:'ti-brain',xp:4,cat:'mind'},
+  {t:'Revise les conditions de validite d\'un contrat',icon:'ti-scale',xp:4,cat:'droit'},
+  {t:'Identifie 3 clauses cles dans un pacte d\'actionnaires',icon:'ti-building-skyscraper',xp:5,cat:'affaires'},
+  {t:'Ecoute 1 podcast juridique (Village de la Justice, etc.)',icon:'ti-headphones',xp:3,cat:'droit'},
+  {t:'Calcule l\'EBITDA d\'une entreprise avec des donnees reelles',icon:'ti-chart-bar',xp:4,cat:'fin'},
+  {t:'Argumente un sujet tire au sort pendant 2 min',icon:'ti-microphone',xp:4,cat:'eloqu'},
+  {t:'Envoie 1 message LinkedIn a un avocat d\'affaires',icon:'ti-send',xp:5,cat:'mind'},
+  {t:'Definis 10 termes de finance de memoire',icon:'ti-chart-bar',xp:3,cat:'fin'},
+  {t:'Lis 1 decision de la CJUE et note le ratio decidendi',icon:'ti-scale',xp:5,cat:'droit'},
+  {t:'Etudie 1 deal M&A recent et identifie les enjeux juridiques',icon:'ti-arrows-exchange',xp:5,cat:'mape'},
+  {t:'Revise la hierarchie des normes de memoire',icon:'ti-scale',xp:3,cat:'droit'},
+  {t:'Compare SA vs SAS : 5 differences de memoire',icon:'ti-building-skyscraper',xp:4,cat:'affaires'},
+  {t:'Regarde 1 video sur le metier d\'avocat M&A (YouTube)',icon:'ti-arrows-exchange',xp:3,cat:'mape'},
+  {t:'Fais 10 min de visualisation mentale de ta vision 5 ans',icon:'ti-brain',xp:3,cat:'mind'},
+];
+
+const QUOTES=[
+  {t:"La justice sans la force est impuissante ; la force sans la justice est tyrannique.",a:"Blaise Pascal",c:"justice"},
+  {t:"Le droit est la plus puissante des ecoles de l'imagination.",a:"Jean Giraudoux",c:"droit"},
+  {t:"L'avocat est le premier juge de son client.",a:"Anonyme",c:"droit"},
+  {t:"La discipline est le pont entre les objectifs et les accomplissements.",a:"Jim Rohn",c:"discipline"},
+  {t:"Travaille dur en silence. Laisse ton succes faire du bruit.",a:"Frank Ocean",c:"discipline"},
+  {t:"Le prix est ce que tu paies. La valeur est ce que tu obtiens.",a:"Warren Buffett",c:"finance"},
+  {t:"Le risque vient de ne pas savoir ce qu'on fait.",a:"Warren Buffett",c:"finance"},
+  {t:"La liberte des uns s'arrete la ou commence celle des autres.",a:"John Stuart Mill",c:"justice"},
+  {t:"Si tu veux aller vite, marche seul. Si tu veux aller loin, marchons ensemble.",a:"Proverbe africain",c:"leadership"},
+  {t:"La maîtrise de soi est la plus haute des victoires.",a:"Platon",c:"discipline"},
+  {t:"Le meilleur moment pour planter un arbre etait il y a 20 ans. Le deuxieme, c'est maintenant.",a:"Proverbe chinois",c:"action"},
+  {t:"Ce n'est pas parce que les choses sont difficiles que nous n'osons pas. C'est parce que nous n'osons pas qu'elles sont difficiles.",a:"Seneque",c:"courage"},
+  {t:"Sois la personne que tu aurais voulu rencontrer il y a 5 ans.",a:"Anonyme",c:"vision"},
+  {t:"La plume est plus forte que l'epee.",a:"Edward Bulwer-Lytton",c:"droit"},
+  {t:"Il n'y a pas de vent favorable pour celui qui ne sait pas ou il va.",a:"Seneque",c:"vision"},
+  {t:"Le succes, c'est la somme de petits efforts repetes jour apres jour.",a:"Robert Collier",c:"discipline"},
+  {t:"L'eloquence est la peinture de la pensee.",a:"Blaise Pascal",c:"eloquence"},
+  {t:"Un bon avocat connait la loi. Un grand avocat connait le juge.",a:"Anonyme",c:"droit"},
+  {t:"Dans le doute, abstiens-toi... de ne rien faire.",a:"Anonyme",c:"action"},
+  {t:"Compound interest is the eighth wonder of the world.",a:"Albert Einstein",c:"finance"},
+  {t:"Celui qui n'a pas d'objectif ne risque pas de les atteindre.",a:"Sun Tzu",c:"vision"},
+  {t:"L'obstacle est le chemin.",a:"Philosophie Stoicienne",c:"resilience"},
+  {t:"Notre plus grande gloire n'est pas de ne jamais tomber, mais de nous relever a chaque chute.",a:"Confucius",c:"resilience"},
+  {t:"Ton reseau est ta valeur nette.",a:"Porter Gale",c:"leadership"},
+  {t:"Les gens qui reussissent font ce que les gens qui echouent n'aiment pas faire.",a:"Albert Gray",c:"discipline"},
+  {t:"Chaque expert etait autrefois un debutant.",a:"Helen Hayes",c:"progression"},
+  {t:"La connaissance sans application est de la sagesse perdue.",a:"Publilius Syrus",c:"methode"},
+  {t:"L'homme qui deplace la montagne commence par enlever les petites pierres.",a:"Confucius",c:"methode"},
+  {t:"Je n'ai pas echoue. J'ai simplement trouve 10 000 facons qui ne fonctionnent pas.",a:"Thomas Edison",c:"resilience"},
+  {t:"Le droit des affaires est l'art de rendre possible ce qui semble impossible.",a:"Anonyme",c:"droit"},
+  {t:"Be fearful when others are greedy, greedy when others are fearful.",a:"Warren Buffett",c:"finance"},
+  {t:"L'education est l'arme la plus puissante pour changer le monde.",a:"Nelson Mandela",c:"vision"},
+  {t:"Nul ne plaide par procureur — mais un bon avocat change tout.",a:"Adage juridique",c:"droit"},
+];
+
+const PILLARS=[
+  {n:'01',t:'Fondations Juridiques',icon:'ti-scale',cl:'#c4a24e',desc:'Obligations, constitutionnel, procedure. Le socle sans lequel rien ne tient.',discs:'Droit Fondamental',rule:'Jamais une semaine sans etudier du droit pur. Meme 30 min.',q:'"La justice sans la force est impuissante." — Pascal'},
+  {n:'02',t:'Expertise M&A',icon:'ti-building-skyscraper',cl:'#ff7c50',desc:'Societes, fusions, SPA, pactes. Ta specialisation et ton avantage competitif.',discs:'Droit des Affaires · Culture M&A/PE',rule:'1 deal M&A analyse par semaine. Presse + documents juridiques.',q:'"Le droit des affaires rend possible ce qui semble impossible."'},
+  {n:'03',t:'Intelligence Financiere',icon:'ti-chart-bar',cl:'#1de0a0',desc:'Comprendre les chiffres du deal. Le juriste qui parle finance devient indispensable.',discs:'Finance pour Juristes',rule:'1h de finance par semaine minimum. Rapports annuels et modelisation.',q:'"Le prix est ce que tu paies. La valeur est ce que tu obtiens." — Buffett'},
+  {n:'04',t:'Communication Internationale',icon:'ti-world',cl:'#3da0ff',desc:'Legal English, negociation en anglais, SPA anglo-saxon. Le M&A est international.',discs:'Anglais Juridique',rule:'1 interaction en anglais par jour. Article, arret, ou conversation.',q:'"La plume est plus forte que l\'epee."'},
+  {n:'05',t:'Art Oratoire',icon:'ti-microphone',cl:'#f066b5',desc:'Plaider, negocier, convaincre. L\'avocat qui ne sait pas parler n\'est pas avocat.',discs:'Eloquence & Plaidoirie',rule:'1 prise de parole par semaine. Meme 2 min. Le muscle se travaille.',q:'"L\'eloquence est la peinture de la pensee." — Pascal'},
+  {n:'06',t:'Maitrise de Soi',icon:'ti-brain',cl:'#6c5cff',desc:'Discipline, sommeil, journaling. Le cabinet d\'affaires est un marathon a haute intensite.',discs:'Mindset & Strategie',rule:'Sommeil 7h+, routine matinale, journaling = engagements, pas options.',q:'"La maitrise de soi est la plus haute des victoires." — Platon'},
+];
+
+// ═══════════ ENGINE (same as Deva) ═══════════
+const TODAY=new Date().toISOString().split('T')[0];
+function pct(v,m){return m>0?Math.round(v/m*100):0;}
+function dxp(d){return d.lv.flatMap(l=>l.q).filter(q=>ST.q[q.id]).reduce((s,q)=>s+q.xp,0);}
+function dmxp(d){return d.lv.flatMap(l=>l.q).reduce((s,q)=>s+q.xp,0);}
+function dlv(xp){let r=1;for(let i=LXP.length-1;i>=0;i--){if(xp>=LXP[i]){r=i+1;break;}}return Math.min(r,5);}
+function txp(){return DISCS.reduce((s,d)=>s+dxp(d),0)+(ST.dxp||0)+(ST.bxp||0);}
+function tmxp(){return DISCS.reduce((s,d)=>s+dmxp(d),0)+BOSSES.reduce((s,b)=>s+b.rw,0);}
+function doneQ(){return Object.values(ST.q).filter(Boolean).length;}
+function totalQ(){return DISCS.reduce((s,d)=>s+d.lv.flatMap(l=>l.q).length,0);}
+function seedRand(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646;};}
+function getDailyQuests(date){const seed=date.split('-').join('')*1;const rng=seedRand(seed);const sh=[...DQ_POOL].sort(()=>rng()-.5);return sh.slice(0,4);}
+function calcStreak(checks){let s=0;const d=new Date();for(let i=0;i<365;i++){const ds=new Date(d);ds.setDate(d.getDate()-i);const k=ds.toISOString().split('T')[0];const dc=Object.keys(checks).filter(x=>x.startsWith(k+'_'));if(dc.some(x=>checks[x]))s++;else if(i>0)break;}return s;}
+
+const ST={q:{},d:{},w:{},b:{},j:[],qi:0,dxp:0,bxp:0};
+function save(){try{localStorage.setItem('raph_v1',JSON.stringify(ST));}catch(e){}}
+function load(){try{const s=localStorage.getItem('raph_v1');if(s)Object.assign(ST,JSON.parse(s));}catch(e){}}
+load();
+
+function App(){
+  const [page,setPage]=useState('dash');
+  const [selDisc,setSelDisc]=useState(null);
+  const [openLvl,setOpenLvl]=useState(1);
+  const [qi,setQi]=useState(ST.qi||Math.floor(Math.random()*QUOTES.length));
+  const [jText,setJText]=useState('');
+  const [,forceUpdate]=useState(0);
+  const rr=()=>forceUpdate(n=>n+1);
+  const toggleQ=(id)=>{ST.q[id]=!ST.q[id];if(!ST.q[id])delete ST.q[id];save();rr();};
+  const toggleBoss=(id)=>{const w=!!ST.b[id];const b=BOSSES.find(x=>x.id===id);ST.b[id]=!ST.b[id];ST.bxp=(ST.bxp||0)+(w?-b.rw:b.rw);if(ST.bxp<0)ST.bxp=0;save();rr();};
+  const saveJ=()=>{if(!jText.trim())return;ST.j.unshift({date:TODAY,text:jText.trim()});save();setJText('');rr();};
+  const delJ=(i)=>{ST.j.splice(i,1);save();rr();};
+  const sQ=(i)=>{ST.qi=i;setQi(i);save();};
+
+  const xp=txp(),mxp=tmxp(),dq=doneQ(),tq=totalQ();
+  const charLv=getCharLv(xp),nextLv=nextCharLv(xp);
+  const streak=calcStreak(ST.d);
+  const dailyQuests=getDailyQuests(TODAY);
+  const dailyDone=dailyQuests.filter(q=>ST.d[TODAY+'_dq_'+q.t.substring(0,20)]).length;
+  const quote=QUOTES[qi%QUOTES.length];
+
+  useEffect(()=>{document.getElementById('hxp').textContent=xp+' XP';document.getElementById('gbf').style.width=pct(xp,mxp)+'%';});
+  const nav=(pg)=>{setPage(pg);setSelDisc(null);window.scrollTo({top:0,behavior:'smooth'});};
+  useEffect(()=>{
+    const bn=document.getElementById('bnav');bn.innerHTML='';
+    [{id:'dash',icon:'ti-layout-dashboard',l:'Dashboard'},{id:'disc',icon:'ti-trophy',l:'Disciplines'},
+     {id:'journal',icon:'ti-notebook',l:'Journal'},{id:'road',icon:'ti-map-2',l:'Roadmap'},
+     {id:'quotes',icon:'ti-quote',l:'Citations'},{id:'pillars',icon:'ti-columns-3',l:'Piliers'}].forEach(n=>{
+      const b=document.createElement('button');b.className='nb'+(page===n.id?' on':'');
+      b.innerHTML='<i class="ti '+n.icon+'"></i>'+n.l;b.onclick=()=>nav(n.id);bn.appendChild(b);});
+  },[page]);
+
+  const disc=selDisc?DISCS.find(d=>d.id===selDisc):null;
+  const col=disc?DC[disc.id]:null;
+
+  // ═══ DASHBOARD ═══
+  if(page==='dash') return h('div',{className:'pg on'},
+    h('div',{className:'cd',style:{background:'linear-gradient(135deg,rgba(196,162,78,.08),rgba(255,124,80,.05))',border:'1px solid rgba(196,162,78,.2)',padding:'18px'}},
+      h('div',{style:{display:'flex',alignItems:'center',gap:12,marginBottom:12}},
+        h('div',{style:{width:52,height:52,borderRadius:14,background:'linear-gradient(135deg,var(--a),#8a6a1a)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,color:'#fff',fontFamily:'var(--fm)',fontWeight:700,flexShrink:0}},'R.'),
+        h('div',{style:{flex:1}},h('div',{style:{fontSize:18,fontWeight:800}},'Raphael'),h('div',{className:'mono',style:{fontSize:11,color:'var(--a2)'}},'Nv.'+charLv.lv+' — '+charLv.title)),
+        h('div',{style:{textAlign:'right'}},streak>0&&h('div',{className:'streak-fire'},h('i',{className:'ti ti-flame'}),streak+'j'),h('div',{className:'mono',style:{fontSize:18,fontWeight:700,color:'var(--a)',marginTop:4}},xp+' XP')),
+      ),
+      nextLv&&h('div',null,h('div',{style:{display:'flex',justifyContent:'space-between',marginBottom:4}},h('span',{style:{fontSize:10,color:'var(--t2)'}},'Prochain : Nv.'+nextLv.lv+' '+nextLv.title),h('span',{className:'mono',style:{fontSize:10,color:'var(--t2)'}},xp+'/'+nextLv.xp)),h('div',{className:'pb',style:{height:4}},h('div',{className:'pf',style:{width:pct(xp,nextLv.xp)+'%',background:'linear-gradient(90deg,var(--a),var(--or))'}})))
+    ),
+    h('div',{className:'sg'},
+      h('div',{className:'sc'},h('div',{className:'sc-l'},'XP Total'),h('div',{className:'sc-v',style:{color:'var(--a)'}},xp)),
+      h('div',{className:'sc'},h('div',{className:'sc-l'},'Quetes'),h('div',{className:'sc-v',style:{color:'var(--gr)'}},dq+'/'+tq)),
+      h('div',{className:'sc'},h('div',{className:'sc-l'},'Disciplines'),h('div',{className:'sc-v',style:{color:'var(--a2)'}},DISCS.filter(d=>dxp(d)>0).length+'/7')),
+      h('div',{className:'sc'},h('div',{className:'sc-l'},'Aujourd\'hui'),h('div',{className:'sc-v'},dailyDone+'/'+dailyQuests.length)),
+    ),
+    h('div',{className:'sec'},'QUETES DU JOUR'),
+    h('div',{className:'pb',style:{height:3,marginBottom:8}},h('div',{className:'pf',style:{width:pct(dailyDone,dailyQuests.length)+'%',background:'var(--a)'}})),
+    ...dailyQuests.map(q=>{const k=TODAY+'_dq_'+q.t.substring(0,20);const dn=!!ST.d[k];
+      return h('div',{key:q.t,className:'dq'+(dn?' dn':''),onClick:()=>{const w=!!ST.d[k];ST.d[k]=!ST.d[k];if(!ST.d[k])delete ST.d[k];ST.dxp=(ST.dxp||0)+(w?-q.xp:q.xp);if(ST.dxp<0)ST.dxp=0;save();rr();}},
+        h('div',{className:'dqc',style:dn?{background:'var(--a)',borderColor:'var(--a)'}:{}},dn&&h('i',{className:'ti ti-check'})),
+        h('i',{className:'ti '+q.icon+' dqi',style:{color:DC[q.cat]?DC[q.cat].a:'var(--a2)'}}),h('span',{className:'dql'},q.t),h('span',{className:'mono',style:{fontSize:9,color:'var(--a)',flexShrink:0}},'+'+q.xp));}),
+    h('div',{className:'sec',style:{marginTop:18}},'BOSS FIGHTS'),
+    ...BOSSES.map(b=>{const dn=!!ST.b[b.id];return h('div',{key:b.id,className:'boss',style:dn?{opacity:.5}:{}},h('div',{className:'boss-h'},h('div',{className:'boss-ico',onClick:()=>toggleBoss(b.id),style:dn?{background:'rgba(29,224,160,.15)'}:{}},dn?h('i',{className:'ti ti-check',style:{color:'var(--gr)'}}):h('i',{className:'ti ti-skull'})),h('div',{style:{flex:1}},h('div',{className:'boss-t',style:dn?{color:'var(--gr)',textDecoration:'line-through'}:{}},b.t),h('div',{style:{fontSize:11,color:'var(--t2)',marginTop:2}},b.desc)),h('span',{className:'boss-date'},b.date),h('span',{className:'boss-rw'},'+'+b.rw+' XP')));}),
+    h('div',{className:'sec',style:{marginTop:18}},'Progression'),
+    ...DISCS.map(d=>{const x=dxp(d),mx=dmxp(d),lv=dlv(x),c=DC[d.id];return h('div',{key:d.id,className:'dc',onClick:()=>{setSelDisc(d.id);setPage('disc');setOpenLvl(lv);}},h('div',{style:{display:'flex',alignItems:'center',gap:10,marginBottom:9}},h('div',{className:'di',style:{background:c.bg,color:c.a}},h('i',{className:'ti '+d.icon})),h('div',{style:{flex:1}},h('span',{style:{fontSize:14,fontWeight:700}},d.name)),h('span',{className:'badge',style:{background:c.bg,color:c.a}},'Nv.'+lv+' '+LN[lv-1])),h('div',{style:{display:'flex',alignItems:'center',gap:8}},h('div',{className:'pb',style:{flex:1,height:3}},h('div',{className:'pf',style:{width:pct(x,mx)+'%',background:c.a}})),h('span',{className:'mono',style:{fontSize:10,color:'var(--t2)'}},x+'/'+mx)));}),
+    h('div',{className:'cd',style:{borderLeft:'3px solid var(--a)',marginTop:6}},h('p',{style:{fontSize:14,fontStyle:'italic',lineHeight:1.7,marginBottom:6}},'"'+quote.t+'"'),h('p',{className:'mono',style:{fontSize:11,color:'var(--t2)'}},'— '+quote.a)),
+  );
+
+  // ═══ DISCIPLINES ═══
+  if(page==='disc'&&!selDisc) return h('div',{className:'pg on'},h('div',{className:'sec'},'7 Disciplines · 5 Niveaux'),
+    ...DISCS.map(d=>{const x=dxp(d),mx=dmxp(d),lv=dlv(x),c=DC[d.id],dn=d.lv.flatMap(l=>l.q).filter(q=>ST.q[q.id]).length,tot=d.lv.flatMap(l=>l.q).length;
+      return h('div',{key:d.id,className:'dc',onClick:()=>{setSelDisc(d.id);setOpenLvl(lv);}},h('div',{style:{display:'flex',alignItems:'center',gap:10,marginBottom:8}},h('div',{className:'di',style:{background:c.bg,color:c.a,width:44,height:44,borderRadius:12,fontSize:22}},h('i',{className:'ti '+d.icon})),h('div',{style:{flex:1}},h('div',{style:{fontSize:15,fontWeight:700}},d.name),h('div',{style:{fontSize:12,color:'var(--t2)',lineHeight:1.4,marginTop:2}},d.desc))),h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}},h('span',{className:'badge',style:{background:c.bg,color:c.a}},'Nv.'+lv+' — '+LN[lv-1]),h('span',{className:'mono',style:{fontSize:10,color:'var(--t2)'}},dn+'/'+tot)),h('div',{className:'pb',style:{height:3}},h('div',{className:'pf',style:{width:pct(x,mx)+'%',background:c.a}})));}));
+
+  if(page==='disc'&&selDisc&&disc){const x=dxp(disc),mx=dmxp(disc),lv=dlv(x),c=col;
+    return h('div',{className:'pg on'},
+      h('button',{onClick:()=>setSelDisc(null),style:{background:'none',border:'none',color:'var(--t2)',fontSize:12,padding:'0 0 14px',display:'flex',alignItems:'center',gap:4,cursor:'pointer'}},h('i',{className:'ti ti-arrow-left',style:{fontSize:12}}),'Retour'),
+      h('div',{style:{background:c.bg,border:'1px solid '+c.bd,borderRadius:'var(--rl)',padding:'18px',marginBottom:14,position:'relative'}},h('div',{style:{position:'absolute',top:14,right:14,textAlign:'right'}},h('div',{className:'mono',style:{fontSize:20,fontWeight:700,color:c.a}},x),h('div',{className:'mono',style:{fontSize:10,color:c.a+'99'}},'/'+mx+' XP')),h('div',{style:{fontSize:26,color:c.a,marginBottom:8}},h('i',{className:'ti '+disc.icon})),h('div',{style:{fontSize:20,fontWeight:800,marginBottom:4}},disc.name),h('div',{style:{fontSize:12,color:'var(--t2)',lineHeight:1.5,maxWidth:420}},disc.desc),h('div',{className:'pb',style:{height:3,marginTop:14}},h('div',{className:'pf',style:{width:pct(x,mx)+'%',background:c.a}}))),
+      h('div',{style:{display:'flex',justifyContent:'space-between',marginBottom:16}},...LN.map((name,i)=>{const act=lv===i+1,dn2=lv>i+1;return h('div',{key:name,style:{textAlign:'center',flex:1}},h('div',{style:{width:26,height:26,borderRadius:'50%',margin:'0 auto 3px',background:dn2?c.a:(act?c.a+'55':'var(--b4)'),display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,fontWeight:700,color:dn2||act?'#fff':'var(--t3)',fontFamily:'var(--fm)'}},dn2?h('i',{className:'ti ti-check',style:{fontSize:10}}):String(i+1)),h('div',{style:{fontSize:9,fontFamily:'var(--fm)',color:lv>=i+1?c.a:'var(--t3)'}},name));})),
+      ...disc.lv.map(level=>{const isOp=openLvl===level.l,isUn=level.l<=2||lv>=level.l-1,ld=level.q.filter(q=>ST.q[q.id]).length,lxp=level.q.filter(q=>ST.q[q.id]).reduce((s,q)=>s+q.xp,0),lmxp=level.q.reduce((s,q)=>s+q.xp,0),allD=ld===level.q.length;
+        return h('div',{key:level.l,className:'lb'+(isOp&&isUn?' op':'')},h('div',{className:'lh',style:!isUn?{opacity:.4,cursor:'not-allowed'}:{},onClick:()=>isUn&&setOpenLvl(isOp?0:level.l)},h('div',{className:'ln',style:{background:allD?c.a:(isUn?c.bg:'var(--b4)'),color:allD?'#fff':(isUn?c.a:'var(--t3)')}},allD?h('i',{className:'ti ti-check',style:{fontSize:12}}):(!isUn?h('i',{className:'ti ti-lock',style:{fontSize:11}}):String(level.l))),h('div',{style:{flex:1}},h('div',{style:{fontSize:13,fontWeight:700}},'Niveau '+level.l+' — '+LN[level.l-1]),h('div',{style:{fontSize:11,color:'var(--t2)'}},ld+'/'+level.q.length+' · '+lxp+'/'+lmxp+' XP')),allD&&h('span',{className:'badge',style:{background:'var(--gr2)',color:'var(--gr)'}},'FAIT'),isUn&&h('i',{className:'ti ti-chevron-'+(isOp?'up':'down'),style:{fontSize:13,color:'var(--t3)',flexShrink:0}})),
+          isOp&&isUn&&h('div',{className:'lbd'},...level.q.map(quest=>{const dn=!!ST.q[quest.id];return h('div',{key:quest.id,className:'qi',style:dn?{opacity:.55}:{}},h('div',{style:{display:'flex',alignItems:'flex-start',gap:10}},h('div',{className:'qc',onClick:()=>toggleQ(quest.id),style:dn?{background:c.a,borderColor:c.a}:{}},dn&&h('i',{className:'ti ti-check'})),h('div',{style:{flex:1}},h('div',{className:'qt',style:dn?{textDecoration:'line-through',color:'var(--t2)'}:{}},quest.t),h('div',{className:'qtp',style:{borderLeftColor:c.a}},h('i',{className:'ti ti-bulb',style:{marginRight:4,fontSize:11,color:c.a}}),quest.tp),quest.vl&&h('div',{className:'qvl'},h('i',{className:'ti ti-circle-check',style:{marginRight:4,fontSize:11,color:'var(--gr)'}}),h('strong',{style:{color:'var(--gr)',fontSize:10,fontFamily:'var(--fm)',letterSpacing:'.5px'}},'VALIDATION : '),quest.vl)),h('span',{className:'qx',style:{background:c.bg,color:c.a}},'+'+quest.xp)));})));})
+    );}
+
+  // ═══ JOURNAL ═══
+  if(page==='journal') return h('div',{className:'pg on'},h('div',{className:'sec'},'Journal de bord'),h('div',{className:'cd'},h('div',{className:'mono',style:{fontSize:10,color:'var(--a2)',marginBottom:8}},TODAY),h('textarea',{className:'jta',placeholder:'Qu\'as-tu appris ? Ameliorer ? 1 victoire. Reflexions...',value:jText,onChange:e=>setJText(e.target.value)}),h('div',{style:{display:'flex',justifyContent:'flex-end',marginTop:10}},h('button',{className:'jbtn',onClick:saveJ},'Sauvegarder'))),h('div',{className:'sec',style:{marginTop:16}},'Entrees ('+ST.j.length+')'),ST.j.length===0&&h('p',{style:{fontSize:12,color:'var(--t3)',textAlign:'center',padding:'20px 0'}},'Aucune entree.'),
+    ...ST.j.map((e,i)=>h('div',{key:i,className:'je'},h('div',{style:{display:'flex',justifyContent:'space-between'}},h('div',{className:'je-dt'},e.date),h('button',{onClick:()=>delJ(i),style:{background:'none',border:'none',color:'var(--t3)',fontSize:11,cursor:'pointer'}},'x')),h('div',{className:'je-tx'},e.text))));
+
+  // ═══ ROADMAP ═══
+  if(page==='road') return h('div',{className:'pg on'},h('div',{className:'sec'},'Parcours Juriste M&A × Finance'),
+    h('div',{className:'rp'},h('div',{className:'rp-h'},h('div',{className:'rp-n',style:{background:'linear-gradient(135deg,var(--a),#8a6a1a)'}},'1'),h('div',null,h('div',{className:'rp-t'},'L2 Droit'),h('div',{className:'rp-p'},'Sept 2026 — Juin 2027'))),h('div',{className:'rp-i'},'Valider avec mention — critere n°1 pour les M1 selectifs'),h('div',{className:'rp-i'},'TOEIC 750+ planifie et passe'),h('div',{className:'rp-i'},'1er stage ou immersion en cabinet (meme 2 semaines)'),h('div',{className:'rp-i'},'Debut Legal English serieux (Anki + articles FT)'),h('div',{className:'rp-i'},'Inscription concours eloquence ou moot court'),h('div',{className:'rp-i'},'Debut finance : comptabilite, vocabulaire, lecture rapports annuels')),
+    h('div',{className:'rp'},h('div',{className:'rp-h'},h('div',{className:'rp-n',style:{background:'linear-gradient(135deg,var(--or),#c85a20)'}},'2'),h('div',null,h('div',{className:'rp-t'},'L3 Droit'),h('div',{className:'rp-p'},'Sept 2027 — Juin 2028'))),h('div',{className:'rp-i'},'L3 avec mention — la selection M1 se joue maintenant'),h('div',{className:'rp-i'},'Specialisation droit des affaires confirmee'),h('div',{className:'rp-i'},'Stage en cabinet d\'affaires (2 mois minimum, ete 2028)'),h('div',{className:'rp-i'},'Moot court ou concours de plaidoirie (Willem C. Vis, Lysias)'),h('div',{className:'rp-i'},'Modelisation financiere basique sur Excel (DCF, LBO)'),h('div',{className:'rp-i'},'Dossier M1 prepare : CV, lettre, references, TOEIC')),
+    h('div',{className:'rp',style:{border:'1px solid rgba(255,69,101,.3)'}},h('div',{className:'rp-h'},h('div',{className:'rp-n',style:{background:'linear-gradient(135deg,var(--rd),#c01f1f)'}},'3'),h('div',null,h('div',{className:'rp-t'},'M1 Droit des Affaires'),h('div',{className:'rp-p'},'Sept 2028 — Juin 2029 · Tu retrouves Deva en France'))),h('div',{className:'rp-i'},'Paris 1, Paris 2 Assas, Paris-Saclay, Dauphine — les cibles'),h('div',{className:'rp-i'},'Droit des societes approfondi + droit fiscal des affaires'),h('div',{className:'rp-i'},'Stage M&A en cabinet tier-1 (Bredin Prat, Gide, Darrois, De Pardieu)'),h('div',{className:'rp-i'},'Preparer la decision LLM vs CRFPA direct'),h('div',{className:'rp-i'},'Duo Deva×Raphael : simulation de deal ensemble (lui finance, toi juridique)')),
+    h('div',{className:'rp'},h('div',{className:'rp-h'},h('div',{className:'rp-n',style:{background:'linear-gradient(135deg,var(--bl),#1a60aa)'}},'4'),h('div',null,h('div',{className:'rp-t'},'M2 Droit Bancaire & Financier + CRFPA'),h('div',{className:'rp-p'},'2029 — 2030'))),h('div',{className:'rp-i'},'M2 selectif : Droit Bancaire, M&A, ou Droit des Affaires et Fiscalite'),h('div',{className:'rp-i'},'CRFPA : examen du barreau (ecrit septembre + oral)'),h('div',{className:'rp-i'},'OU choix LLM a l\'etranger avant ou apres CRFPA'),h('div',{className:'rp-i'},'Stage final en collaboration dans un cabinet M&A/PE')),
+    h('div',{className:'rp',style:{background:'linear-gradient(135deg,rgba(196,162,78,.06),rgba(255,124,80,.06))'}},h('div',{className:'rp-h'},h('div',{className:'rp-n',style:{background:'linear-gradient(135deg,var(--a),var(--or))'}},'5'),h('div',null,h('div',{className:'rp-t'},'LLM International (optionnel)'),h('div',{className:'rp-p'},'2030-2031 · Si choisi'))),h('div',{className:'rp-i'},'Option UK : LSE (LLM), Oxford (BCL/MJur), UCL, King\'s College'),h('div',{className:'rp-i'},'Option US : Columbia (LLM), NYU (LLM), Harvard (LLM)'),h('div',{className:'rp-i'},'Specialisation : Corporate Law, Finance Law, M&A'),h('div',{className:'rp-i'},'Admission au Barreau de New York (si LLM US) — ouvre le marche US/UK'),h('div',{className:'rp-i'},'Networking international : Magic Circle, Wall Street firms')),
+    h('div',{className:'rp'},h('div',{className:'rp-h'},h('div',{className:'rp-n',style:{background:'linear-gradient(135deg,var(--gr),#0a9e5e)'}},'6'),h('div',null,h('div',{className:'rp-t'},'Premier Poste — Avocat M&A'),h('div',{className:'rp-p'},'2031+ · Paris / London / New York'))),
+      h('div',{style:{marginBottom:12}},
+        ...[
+          {name:'Bredin Prat',loc:'Paris',steps:[['Collaborateur junior (0-3 ans)','80-120k€'],['Collaborateur senior (3-6 ans)','130-180k€'],['Counsel','200-280k€'],['Associe','400k€+']]},
+          {name:'Gide Loyrette Nouel',loc:'Paris / International',steps:[['Collaborateur','75-110k€'],['Senior Associate','120-160k€'],['Counsel / Of Counsel','180-250k€']]},
+          {name:'Darrois Villey',loc:'Paris',steps:[['Collaborateur','85-120k€'],['Senior','130-180k€'],['Associe','350k€+']]},
+          {name:'Linklaters',loc:'Paris / London',steps:[['Associate NQ','90-130k€ / 100-150k£'],['Senior Associate','140-200k€'],['Counsel','200-280k€'],['Partner','500k€+']]},
+          {name:'Freshfields',loc:'Paris / London',steps:[['Associate NQ','90-130k€'],['Senior Associate','140-200k€'],['Partner','500k€+']]},
+          {name:'Skadden (LLM US)' ,loc:'New York',steps:[['Associate 1st year','225k$ + bonus'],['Midlevel (3-5 ans)','300-370k$ + bonus'],['Senior Associate','390-420k$ + bonus']]},
+          {name:'In-house : LVMH / TotalEnergies',loc:'Paris',steps:[['Juriste M&A','55-70k€'],['Juriste senior','75-100k€'],['Directeur juridique','120-200k€']]},
+        ].map(e=>h('div',{key:e.name,className:'cc'},h('div',{style:{display:'flex',justifyContent:'space-between',marginBottom:2}},h('div',{className:'cc-name'},e.name),h('div',{className:'cc-loc'},e.loc)),h('div',{className:'cc-ladder'},...e.steps.map((s,i)=>h(React.Fragment,{key:i},i>0&&h('div',{className:'cc-arrow'},'↓'),h('div',{className:'cc-step'},h('div',{className:'cc-dot',style:{background:'var(--a)'}}),h('div',{className:'cc-role'},s[0]),h('div',{className:'cc-sal',style:{color:'var(--a)'}},s[1])))))))
+      ),
+    ),
+  );
+
+  // ═══ QUOTES ═══
+  if(page==='quotes'){const q2=QUOTES[qi%QUOTES.length];return h('div',{className:'pg on'},h('div',{className:'qh'},h('div',{className:'qm'},'"'),h('p',{className:'qtx'},q2.t),h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center'}},h('span',{className:'qa'},'— '+q2.a),h('span',{className:'qtg'},q2.c))),h('div',{style:{display:'flex',gap:8,marginBottom:16,justifyContent:'center'}},h('button',{className:'dtb',onClick:()=>sQ((qi-1+QUOTES.length)%QUOTES.length)},'Prec.'),h('button',{className:'dtb',onClick:()=>sQ(Math.floor(Math.random()*QUOTES.length))},'Aleatoire'),h('button',{className:'dtb',onClick:()=>sQ((qi+1)%QUOTES.length)},'Suiv.')),h('div',{className:'sec'},QUOTES.length+' citations'),...QUOTES.map((qt,i)=>h('div',{key:i,className:'qli'+(i===qi%QUOTES.length?' on':''),onClick:()=>sQ(i)},h('p',{style:{fontSize:12,fontStyle:'italic',color:'var(--t2)',lineHeight:1.5,marginBottom:4}},'"'+qt.t+'"'),h('div',{style:{display:'flex',justifyContent:'space-between'}},h('span',{className:'mono',style:{fontSize:10,color:'var(--t3)'}},'— '+qt.a),h('span',{style:{fontSize:9,color:'var(--a2)'}},qt.c)))));}
+
+  // ═══ PILLARS ═══
+  if(page==='pillars') return h('div',{className:'pg on'},h('div',{className:'sec'},'6 Piliers du Juriste M&A'),h('div',{className:'cd',style:{borderLeft:'3px solid var(--a)',marginBottom:14}},h('p',{style:{fontSize:13,lineHeight:1.7,color:'var(--t2)'}},'L\'avocat d\'affaires M&A se construit sur 6 piliers. Droit pur + expertise deals + finance + anglais + eloquence + discipline. Negliger un pilier, c\'est se fermer des portes.')),
+    ...PILLARS.map(p=>h('div',{key:p.n,className:'plc'},h('div',{style:{display:'flex',alignItems:'center',gap:12,marginBottom:10}},h('div',{className:'pl-iw',style:{background:p.cl+'22',color:p.cl}},h('i',{className:'ti '+p.icon})),h('div',{style:{flex:1}},h('div',{className:'mono',style:{fontSize:9,color:'var(--t2)'}},'PILIER '+p.n),h('div',{style:{fontSize:16,fontWeight:700}},p.t))),h('p',{style:{fontSize:12,color:'var(--t2)',lineHeight:1.6,marginBottom:8}},p.desc),h('div',{className:'mono',style:{fontSize:10,color:'var(--t3)',marginBottom:8}},'Disciplines : '+p.discs),h('div',{style:{background:'var(--b3)',borderRadius:'var(--rs)',padding:'8px 10px',borderLeft:'2px solid '+p.cl,fontSize:12,color:'var(--t2)',marginBottom:8}},h('strong',{style:{color:p.cl}},'Regle d\'or : '),p.rule),h('div',{style:{fontStyle:'italic',fontSize:11,color:'var(--t3)',borderTop:'1px solid var(--bd)',paddingTop:8}},p.q))));
+
+  return h('div',{className:'pg on'},'Page introuvable.');
+}
+ReactDOM.createRoot(document.getElementById('app')).render(h(App));
+const mf={name:"RAPH.OS",short_name:"RAPH",start_url:"./",display:"standalone",background_color:"#06060e",theme_color:"#06060e",icons:[{src:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='%2306060e' rx='80'/><text x='256' y='340' font-size='280' text-anchor='middle' fill='%23c4a24e' font-family='monospace' font-weight='700'>R.</text></svg>",sizes:"512x512",type:"image/svg+xml"}]};
+const bl=new Blob([JSON.stringify(mf)],{type:'application/json'});const ml=document.createElement('link');ml.rel='manifest';ml.href=URL.createObjectURL(bl);document.head.appendChild(ml);
+</script>
+</body>
+</html>
